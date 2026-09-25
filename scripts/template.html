@@ -1,0 +1,207 @@
+<title>KAURi õppekataloog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --ground:#F4F7F5; --surface:#FFFFFF; --ink:#16211D; --muted:#56655F; --line:#D6DFDA;
+  --accent:#1D6A53; --accent-soft:#E2EFE9; --blue:#2A5A86; --blue-soft:#E3ECF5; --warn:#8A5A12; --warn-soft:#F7EEDD;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0F1513; --surface:#161F1C; --ink:#E4EDE9; --muted:#9AABA4; --line:#2B3833;
+    --accent:#62C29F; --accent-soft:#1B3029; --blue:#8DB6DD; --blue-soft:#1A2A38; --warn:#E3B868; --warn-soft:#33291A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0F1513; --surface:#161F1C; --ink:#E4EDE9; --muted:#9AABA4; --line:#2B3833;
+  --accent:#62C29F; --accent-soft:#1B3029; --blue:#8DB6DD; --blue-soft:#1A2A38; --warn:#E3B868; --warn-soft:#33291A;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--ground);color:var(--ink);font:15px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:16px;padding-block:0 48px}
+.wrap{max-width:1040px;margin:0 auto}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{padding-block:36px 20px;display:grid;gap:10px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+.lede{max-width:65ch;color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.facts b{color:var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;margin-bottom:24px}
+nav button{font:inherit;font-weight:600;font-size:14px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:12px 12px 9px;cursor:pointer;white-space:nowrap}
+nav button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+h2{font-size:21px;margin:0 0 4px;text-wrap:balance}
+h3{font-size:16px;margin:0}
+.sub{color:var(--muted);margin:0 0 16px;max-width:65ch}
+section{display:grid;gap:28px}
+.block{display:grid;gap:12px}
+.id{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted);letter-spacing:.02em}
+ol.top{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+ol.top li{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank{font-weight:700;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}
+.t-name{font-weight:600}
+.meta{font-size:13px;color:var(--muted)}
+.why{margin:2px 0 0}
+.path{display:grid;gap:0}
+.step{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.step .lvl{font-weight:700}
+.step .lvl small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{font-size:13px;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:3px 10px;text-decoration:none;border:1px solid transparent}
+a.chip:hover{border-color:var(--accent)}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:10px;align-content:start}
+.group ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.group li{display:grid;grid-template-columns:52px 1fr;gap:8px;font-size:14px}
+.group .extra{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
+.filters{display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.frow label{font-size:13px;color:var(--muted)}
+input[type=search],select{font:inherit;font-size:14px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:8px;padding:7px 10px;max-width:100%}
+input[type=search]{flex:1 1 220px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.list{display:grid;gap:0;border-top:1px solid var(--line)}
+.item{display:grid;gap:4px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.item .top-line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.item a.name{font-weight:600;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;border-radius:6px;padding:1px 8px;background:var(--blue-soft);color:var(--ink)}
+.tag.et{background:var(--accent-soft);font-weight:600}
+.note{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:4px 8px;justify-self:start}
+.item p{margin:0;max-width:75ch}
+dl.notes{margin:0;display:grid;grid-template-columns:200px 1fr;gap:0}
+dl.notes dt,dl.notes dd{padding:12px 0;border-top:1px solid var(--line);margin:0}
+dl.notes dt{font-weight:600;padding-right:16px}
+.empty{padding:24px 0;color:var(--muted)}
+@media (max-width:640px){
+  .step{grid-template-columns:1fr;gap:6px}
+  dl.notes{grid-template-columns:1fr}
+  dl.notes dd{border-top:0;padding-top:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Keskkonnaagentuur · koolitused</div>
+  <h1>Tasuta õppematerjalid tehisaru, andmete ja digioskuste jaoks</h1>
+  <p class="lede">Valik tasuta kursusi, videoid ja õpiteid kõigile töötajatele. Alusta kümnest soovitusest või vali oma rolli järgi. Kõik lingid on kontrollitud.</p>
+  <div class="facts"><span><b>__N__</b> kursust</span><span><b>__NET__</b> eesti keeles</span><span><b>10</b> teemat</span><span>Kontrollitud <b>25.09.2026</b></span></div>
+</header>
+
+<nav role="tablist" aria-label="Lehe osad">
+  <button role="tab" id="tab-alusta" aria-controls="alusta" aria-selected="true">Alusta siit</button>
+  <button role="tab" id="tab-rollid" aria-controls="rollid" aria-selected="false">Minu roll</button>
+  <button role="tab" id="tab-kataloog" aria-controls="kataloog" aria-selected="false">Kogu kataloog</button>
+  <button role="tab" id="tab-markused" aria-controls="markused" aria-selected="false">Hea teada</button>
+</nav>
+
+<section id="alusta" role="tabpanel" aria-labelledby="tab-alusta">
+  <div class="block">
+    <div><h2>Top 10 kogu majale</h2><p class="sub">Kui aega on vähe, alusta nendest. Enamik on eesti keeles ja läbitav alla päeva.</p></div>
+    <ol class="top" id="top10"></ol>
+  </div>
+  <div class="block">
+    <div><h2>Õpitee algajast edasijõudnuni</h2><p class="sub">Tasemed 1–2 sobivad kõigile. Edasi vali tee oma töö järgi.</p></div>
+    <div class="path" id="path"></div>
+  </div>
+</section>
+
+<section id="rollid" role="tabpanel" aria-labelledby="tab-rollid" hidden>
+  <div><h2>Soovitused rolli järgi</h2><p class="sub">Järjekord on soovituslik: ülevalt alla.</p></div>
+  <div class="groups" id="groups"></div>
+</section>
+
+<section id="kataloog" role="tabpanel" aria-labelledby="tab-kataloog" hidden>
+  <div><h2>Kogu kataloog</h2><p class="sub">Filtreeri rolli, teema ja keele järgi.</p></div>
+  <div class="filters">
+    <div class="frow">
+      <input type="search" id="q" placeholder="Otsi nime, korraldaja või sisu järgi" aria-label="Otsi">
+      <label for="topic">Teema</label>
+      <select id="topic"><option value="">Kõik teemad</option>__TOPICS__</select>
+    </div>
+    <div class="frow">
+      <div class="seg" id="aud" role="group" aria-label="Sihtrühm">
+        <button type="button" data-v="" aria-pressed="true">Kõik</button>
+        <button type="button" data-v="Tavakasutaja" aria-pressed="false">Tavakasutaja</button>
+        <button type="button" data-v="Edasijõudnu" aria-pressed="false">Edasijõudnu</button>
+        <button type="button" data-v="Andmeanalüütik" aria-pressed="false">Andmeanalüütik</button>
+        <button type="button" data-v="Arendaja" aria-pressed="false">Arendaja</button>
+      </div>
+      <label><input type="checkbox" id="et"> Ainult eesti keeles</label>
+      <span class="count" id="count"></span>
+    </div>
+  </div>
+  <div class="list" id="list"></div>
+</section>
+
+<section id="markused" role="tabpanel" aria-labelledby="tab-markused" hidden>
+  <div><h2>Hea teada</h2><p class="sub">Tingimused, andmekaitse ja see, mis jäi välja.</p></div>
+  <dl class="notes" id="notes"></dl>
+</section>
+</div>
+
+<script>
+const D = __DATA__;
+const by = Object.fromEntries(D.items.map(i => [i.id, i]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lnk = (i, cls) => `<a class="${cls}" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a>`;
+
+document.getElementById("top10").innerHTML = D.top.map((t, n) => {
+  const i = by[t.id];
+  return `<li><span class="rank">${n + 1}</span><div>${lnk(i, "t-name")}
+    <div class="meta">${esc(i.org)} · ${esc(i.lang)} · ${esc(i.vol)}</div><p class="why">${esc(t.why)}</p></div></li>`;
+}).join("");
+
+document.getElementById("path").innerHTML = D.path.map(p => `<div class="step">
+  <div class="lvl">${esc(p.lvl)}<small>${esc(p.vol)} · ${esc(p.who)}</small></div>
+  <div><div>${esc(p.goal)}</div><div class="chips">${p.ids.map(x => `<a class="chip" href="${esc(by[x].url)}" target="_blank" rel="noopener">${esc(by[x].name)}</a>`).join("")}</div></div>
+</div>`).join("");
+
+document.getElementById("groups").innerHTML = D.groups.map(g => `<div class="group">
+  <h3>${esc(g.name)}</h3><div class="meta">${esc(g.kellele)}</div>
+  <ul>${g.ids.map(x => `<li><span class="id">${x}</span><div>${lnk(by[x], "")}<div class="meta">${esc(by[x].lang)} · ${esc(by[x].vol)}</div></div></li>`).join("")}</ul>
+  <p class="extra">${esc(g.lisa)}</p></div>`).join("");
+
+document.getElementById("notes").innerHTML = D.notes.map(n => `<dt>${esc(n.k)}</dt><dd>${esc(n.v)}</dd>`).join("");
+
+const st = {q: "", topic: "", aud: "", et: false};
+function render() {
+  const q = st.q.toLowerCase();
+  const rows = D.items.filter(i =>
+    (!st.topic || i.topic === st.topic) && (!st.aud || i.aud.includes(st.aud)) && (!st.et || i.et) &&
+    (!q || [i.name, i.org, i.desc, i.topic, i.note].join(" ").toLowerCase().includes(q)));
+  document.getElementById("count").textContent = `${rows.length} / ${D.items.length}`;
+  document.getElementById("list").innerHTML = rows.length ? rows.map(i => `<div class="item">
+    <div class="top-line"><span class="id">${i.id}</span>${lnk(i, "name")}</div>
+    <div class="meta">${esc(i.org)} · ${esc(i.vol)} · ${esc(i.fmt)}</div>
+    <p>${esc(i.desc)}</p>
+    <div class="tags"><span class="tag ${i.et ? "et" : ""}">${esc(i.lang)}</span><span class="tag">${esc(i.topic)}</span>${i.aud.split(", ").map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div>
+    ${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}</div>`).join("")
+    : `<div class="empty">Nende filtritega kursusi ei leitud. Proovi mõni filter eemaldada.</div>`;
+}
+document.getElementById("q").addEventListener("input", e => { st.q = e.target.value; render(); });
+document.getElementById("topic").addEventListener("change", e => { st.topic = e.target.value; render(); });
+document.getElementById("et").addEventListener("change", e => { st.et = e.target.checked; render(); });
+document.querySelectorAll("#aud button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#aud button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  st.aud = b.dataset.v; render();
+}));
+render();
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(id) {
+  tabs.forEach(t => { const on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", on);
+    document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
+}
+tabs.forEach(t => t.addEventListener("click", () => { const id = t.getAttribute("aria-controls"); show(id); try { history.replaceState(null, "", "#" + id); } catch (e) {} }));
+const h = location.hash.slice(1); if (tabs.some(t => t.getAttribute("aria-controls") === h)) show(h);
+</script>

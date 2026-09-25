@@ -1,0 +1,22 @@
+# Monthly check that catalogue links still resolve. A failed run emails the repo owner.
+# Many course sites block bots or rate-limit (403/429); those are accepted to avoid false alarms.
+name: Link check
+on:
+  schedule:
+    - cron: "17 6 1 * *"   # 1st of each month, 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 2 --timeout 30
+            --accept 200,206,301,302,403,429
+            --exclude-path data
+            index.html
+          fail: true

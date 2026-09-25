@@ -1,0 +1,19 @@
+[project]
+name = "kaur-oppekataloog"
+version = "1.0.0"
+description = "Static catalogue of free training resources (AI, data, digital skills)"
+requires-python = ">=3.12"
+# openpyxl: only for the optional Excel export in data/
+dependencies = ["openpyxl>=3.1"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Data modules: long text fields are intentional
+"scripts/catalog.py" = ["E501"]
+"scripts/recs.py" = ["E501"]
