@@ -224,10 +224,19 @@ render();
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id) {
   tabs.forEach(t => { const on = t.getAttribute("aria-controls") === id; t.setAttribute("aria-selected", on);
-    document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
+    t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
 }
-tabs.forEach(t => t.addEventListener("click", () => { const id = t.getAttribute("aria-controls"); show(id); try { history.replaceState(null, "", "#" + id); } catch (e) {} }));
-const h = location.hash.slice(1); if (tabs.some(t => t.getAttribute("aria-controls") === h)) show(h);
+function pick(t) { const id = t.getAttribute("aria-controls"); show(id); try { history.replaceState(null, "", "#" + id); } catch (e) {} }
+tabs.forEach((t, n) => {
+  t.addEventListener("click", () => pick(t));
+  // Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern)
+  t.addEventListener("keydown", e => {
+    const k = {ArrowRight: n + 1, ArrowLeft: n - 1, Home: 0, End: tabs.length - 1}[e.key];
+    if (k === undefined) return;
+    e.preventDefault(); const next = tabs[(k + tabs.length) % tabs.length]; pick(next); next.focus();
+  });
+});
+const h = location.hash.slice(1); show(tabs.some(t => t.getAttribute("aria-controls") === h) ? h : "alusta");
 </script>
 
 </body>

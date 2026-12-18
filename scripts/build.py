@@ -45,6 +45,8 @@ TOPICS = [
     "TI ja Copilot", "Excel ja Office", "Tableau", "Andmeanalüüs", "Andmehaldus ja andmekirjaoskus",
     "Küberturvalisus", "Digioskused", "Programmeerimine", "Automatiseerimine", "Pilvetehnoloogiad",
 ]
+# Must match the audience filter buttons in template.html
+AUDIENCES = ["Tavakasutaja", "Edasijõudnu", "Andmeanalüütik", "Arendaja"]
 XLSX_NAME = "KAUR_tasuta_koolituste_kataloog.xlsx"
 
 # Unicode ranges as published by Fontsource for the latin / latin-ext subsets.
@@ -85,10 +87,21 @@ def items() -> list[dict[str, object]]:
 
 
 def validate(rows: list[dict[str, object]]) -> None:
-    """Fail fast on duplicate IDs or recommendations pointing to unknown IDs."""
+    """Fail fast on bad catalogue rows or recommendations pointing to unknown IDs.
+
+    A topic or audience missing from the filters would silently hide the course from them.
+    """
     ids = {str(r["id"]) for r in rows}
     if len(ids) != len(rows):
         raise ValueError("Duplicate course IDs in catalog.py")
+    for r in rows:
+        if r["topic"] not in TOPICS:
+            raise ValueError(f"{r['id']}: unknown topic {r['topic']!r} (add it to TOPICS in build.py)")
+        unknown = set(str(r["aud"]).split(", ")) - set(AUDIENCES)
+        if unknown:
+            raise ValueError(f"{r['id']}: unknown audience {sorted(unknown)} (see AUDIENCES in build.py)")
+        if not str(r["url"]).startswith("https://"):
+            raise ValueError(f"{r['id']}: URL must use https: {r['url']!r}")
     refs = ([i for i, _ in TOP10] + [x for g in GROUPS.values() for x in g["ids"]]
             + [x for p in PATH for x in p[4]])
     missing = sorted(set(refs) - ids)
@@ -137,8 +150,11 @@ def render_page(rows: list[dict[str, object]]) -> str:
         "notes": [{"k": k, "v": v} for k, v in NOTES],
     }
     n_et = sum(1 for r in rows if r["et"])
-    body = (body.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    # Escape "</" so no text field can close the inline <script> early
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    body = (body.replace("__DATA__", payload)
             .replace("__N__", str(len(rows))).replace("__NET__", str(n_et))
+            .replace("__NTOPICS__", str(len(TOPICS))).replace("__CHECKED__", f"{CHECKED_ON:%d.%m.%Y}")
             .replace("__TOPICS__", "".join(f"<option>{html.escape(t)}</option>" for t in TOPICS)))
     desc = html.escape(
         f"{len(rows)} tasuta kursust tehisaru, andmete, küberturvalisuse ja digioskuste kohta, "

@@ -52,7 +52,7 @@ PATH = [
 ]
 
 NOTES = [
-    ("Kontrollitud", "Kõik lingid avati ja tasuta staatus kontrolliti 25.09.2026. Kataloog vajab ülevaatust kord kvartalis – eriti Microsofti lehed, mille pealkirjad ja aadressid muutuvad sageli."),
+    ("Kontrollitud", "Kõik lingid avati ja tasuta staatus kontrolliti __CHECKED__. Kataloog vajab ülevaatust kord kvartalis – eriti Microsofti lehed, mille pealkirjad ja aadressid muutuvad sageli."),
     ("Maht", "Maht on võetud kursuse lehelt. „Hinnang“ tähendab, et lehel mahtu polnud. Digiriigi Akadeemia kursuste mahud on hinnangulised (u 45 min kursus), sest üksikute kursuste lehti ei saanud avada ilma sisselogimiseta."),
     ("Digiriigi Akadeemia", "Tasuta ja avatud kõigile, sisenemine TARA-ga (ID-kaart, Mobiil-ID, Smart-ID). Enne avaldamist tasub ühe kontoga sisse logida ja mahud üle vaadata."),
     ("Kübertest", "Töötaja ise ei registreeru. Infoturbe või IT vastutaja esitab RIA-le asutuse taotluse (kybertest@ria.ee)."),

@@ -93,6 +93,6 @@ def write_xlsx(path: Path, checked_on: date) -> None:
     _header(ws, ["Teema", "Märkus"], [24, 120])
     for i, (k, v) in enumerate(NOTES, 2):
         _put(ws, i, 1, k)
-        _put(ws, i, 2, v)
+        _put(ws, i, 2, v.replace("__CHECKED__", f"{checked_on:%d.%m.%Y}"))
 
     wb.save(path)
