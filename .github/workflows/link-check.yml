@@ -1,6 +1,6 @@
 # Monthly check that catalogue links still resolve. A failed run emails the repo owner.
 # Course URLs live in the page's inline JSON, which lychee does not parse, so the JSON export is checked too.
-# Many course sites block bots or rate-limit (403/429); those are accepted to avoid false alarms.
+# Many course sites block bots or rate-limit (403/429, EU Academy answers 202); those are accepted to avoid false alarms.
 name: Link check
 on:
   schedule:
@@ -17,7 +17,7 @@ jobs:
         with:
           args: >-
             --no-progress --max-retries 2 --timeout 30
-            --accept 200,206,301,302,403,429
+            --accept 200,202,206,301,302,403,429
             index.html
             data/koolitused.json
           fail: true
