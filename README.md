@@ -36,7 +36,7 @@ Kõigi kursuste lingid ja tasuta staatus on kontrollitud 25.09.2026.
 
 ## Linkide kontroll
 
-Töövoog `.github/workflows/link-check.yml` kontrollib iga kuu 1. kuupäeval kõiki linke ([lychee](https://github.com/lycheeverse/lychee)). Kui töövoog ebaõnnestub, saab repo omanik e-kirja. Paljud kursuste lehed blokeerivad roboteid, seega vastuseid 202, 403 ja 429 katkiseks ei loeta. Kord kvartalis tasub lingid ka käsitsi üle vaadata: tasuta staatus ja pealkirjad muutuvad, eriti Microsofti lehtedel.
+Töövoog `.github/workflows/link-check.yml` kontrollib iga kuu 1. kuupäeval kõiki linke ([lychee](https://github.com/lycheeverse/lychee)). Kui töövoog ebaõnnestub, saab repo omanik e-kirja. Paljud kursuste lehed blokeerivad roboteid, seega vastuseid 202, 403 ja 429 katkiseks ei loeta. Elements of AI (elementsofai.ee) ei luba GitHubi serveritel ühendust luua, seega on see kontrollist välja jäetud ja tuleb käsitsi üle vaadata. Kord kvartalis tasub lingid ka käsitsi üle vaadata: tasuta staatus ja pealkirjad muutuvad, eriti Microsofti lehtedel.
 
 ## Tehniline
 
